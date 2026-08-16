@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shagun's Birthday 🎀🎂</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    min-height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    font-family:Arial,sans-serif;
+    color:#333;
+    background:linear-gradient(135deg,#ffb6d5,#c8b6ff,#a9e8ff);
+}
+
+/* Birthday stars */
+
+body:before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:
+      radial-gradient(circle at 15% 20%,white 0 2px,transparent 3px),
+      radial-gradient(circle at 80% 15%,white 0 2px,transparent 3px),
+      radial-gradient(circle at 65% 80%,white 0 2px,transparent 3px),
+      radial-gradient(circle at 30% 90%,white 0 2px,transparent 3px);
+    opacity:.85;
+}
+
+.float{
+    position:fixed;
+    font-size:35px;
+    animation:float 5s ease-in-out infinite;
+    z-index:1;
+}
+
+.f1{left:5%;top:10%}
+.f2{right:7%;top:15%;animation-delay:1s}
+.f3{left:8%;bottom:12%;animation-delay:2s}
+.f4{right:8%;bottom:10%;animation-delay:3s}
+.f5{left:45%;top:4%;animation-delay:1.5s}
+
+@keyframes float{
+    50%{
+        transform:translateY(-25px) rotate(8deg);
+    }
+}
+
+/* Main card */
+
+.card{
+    width:92%;
+    max-width:520px;
+    padding:32px 22px;
+    border-radius:30px;
+    background:rgba(255,255,255,.76);
+    backdrop-filter:blur(18px);
+    box-shadow:0 20px 60px rgba(80,40,120,.25);
+    position:relative;
+    z-index:5;
+    animation:cardIn 1s ease;
+}
+
+@keyframes cardIn{
+    from{
+        opacity:0;
+        transform:scale(.8);
+    }
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+/* ⭐ Special Shagun font */
+
+.shagun{
+    font-family:"Brush Script MT","Segoe Script",cursive;
+    font-size:58px;
+    font-weight:bold;
+    letter-spacing:2px;
+
+    background:linear-gradient(
+        90deg,
+        #ff3f87,
+        #9b6cff,
+        #ff3f87
+    );
+
+    background-size:200% auto;
+
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+
+    animation:
+        gradientMove 3s linear infinite,
+        nameGlow 2s ease-in-out infinite alternate;
+
+    margin:5px 0 10px;
+}
+
+@keyframes gradientMove{
+    to{
+        background-position:200% center;
+    }
+}
+
+@keyframes nameGlow{
+    from{
+        filter:drop-shadow(0 0 3px rgba(255,80,150,.3));
+    }
+    to{
+        filter:drop-shadow(0 0 15px rgba(255,80,150,.8));
+    }
+}
+
+.icon{
+    font-size:62px;
+    animation:bounce 1.4s infinite;
+}
+
+@keyframes bounce{
+    50%{
+        transform:translateY(-12px);
+    }
+}
+
+h1{
+    margin:14px 0;
+    font-size:30px;
+}
+
+p{
+    font-size:18px;
+    line-height:1.55;
+}
+
+button{
+    border:0;
+    border-radius:30px;
+    padding:14px 22px;
+    margin-top:22px;
+    background:#ff5f9e;
+    color:white;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.2s;
+    box-shadow:0 8px 20px rgba(255,95,158,.3);
+}
+
+button:hover{
+    transform:scale(1.07);
+}
+
+button:active{
+    transform:scale(.95);
+}
+
+.hidden{
+    display:none;
+}
+
+/* Mystery boxes */
+
+.boxes{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    margin-top:25px;
+}
+
+.box{
+    font-size:45px;
+    padding:15px;
+    border-radius:18px;
+    background:white;
+    cursor:pointer;
+    transition:.25s;
+    box-shadow:0 8px 20px rgba(0,0,0,.12);
+}
+
+.box:hover{
+    transform:translateY(-10px) rotate(5deg);
+}
+
+.boxResult{
+    margin-top:22px;
+    font-weight:bold;
+    min-height:55px;
+}
+
+/* Scan */
+
+.bar{
+    width:100%;
+    height:12px;
+    background:#eee;
+    border-radius:20px;
+    overflow:hidden;
+    margin-top:12px;
+}
+
+.progress{
+    height:100%;
+    width:0%;
+    background:#ff5f9e;
+    transition:width 2.5s linear;
+}
+
+/* Party */
+
+.partyButtons{
+    position:relative;
+    height:100px;
+    margin-top:15px;
+}
+
+.no{
+    background:#ff5555;
+    position:absolute;
+}
+
+.yes{
+    background:#55bd68;
+}
+
+/* Confetti */
+
+.confetti{
+    position:fixed;
+    top:-20px;
+    width:9px;
+    height:9px;
+    z-index:20;
+    animation:fall 4s linear forwards;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh) rotate(720deg);
+    }
+}
+
+.big{
+    font-size:55px;
+    animation:pop .8s ease;
+}
+
+@keyframes pop{
+    from{
+        transform:scale(.2);
+        opacity:0;
+    }
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
+}
+
+/* Made by */
+
+.made{
+    margin-top:25px;
+    font-size:13px;
+    opacity:.65;
+    letter-spacing:1px;
+}
+
+@media(max-width:500px){
+
+    .shagun{
+        font-size:50px;
+    }
+
+    h1{
+        font-size:27px;
+    }
+
+    p{
+        font-size:17px;
+    }
+
+    .float{
+        font-size:28px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="float f1">🎈</div>
+<div class="float f2">🎉</div>
+<div class="float f3">🎁</div>
+<div class="float f4">💖</div>
+<div class="float f5">⭐</div>
+
+
+<div class="card">
+
+<!-- STEP 1 -->
+
+<section id="step1">
+
+    <div class="icon">🎀</div>
+
+    <div class="shagun">
+        Shagun
+    </div>
+
+    <p>
+        Tere liye ek secret birthday surprise hai... 👀
+        <br>
+        Lekin pehle ek chhota sa test. 😌
+    </p>
+
+    <button onclick="warning()">
+        Start Test 👀
+    </button>
+
+</section>
+
+
+<!-- STEP 2 -->
+
+<section id="step2" class="hidden">
+
+    <div class="icon">⚠️</div>
+
+    <h1>IMPORTANT WARNING</h1>
+
+    <p>
+        ⚠️ Birthday detected successfully.
+        <br><br>
+        Escape option:
+        <b>NOT AVAILABLE 😂</b>
+    </p>
+
+    <button onclick="scan()">
+        Continue Anyway 😭
+    </button>
+
+</section>
+
+
+<!-- STEP 3 -->
+
+<section id="step3" class="hidden">
+
+    <div class="icon">🔎🎀</div>
+
+    <h1>Birthday Scan 👀</h1>
+
+    <p id="scanText">
+        Scanning birthday person...
+    </p>
+
+    <div class="bar">
+        <div class="progress" id="progress"></div>
+    </div>
+
+</section>
+
+
+<!-- STEP 4 -->
+
+<section id="step4" class="hidden">
+
+    <div class="icon">🎁</div>
+
+    <h1>Pick One Mystery Box</h1>
+
+    <p>
+        Sirf ek choose kar... 👀
+        <br>
+        <small>Hint: Sirf ek mein kuch hai 😏</small>
+    </p>
+
+    <div class="boxes">
+
+        <div class="box" onclick="box(1)">🎁</div>
+
+        <div class="box" onclick="box(2)">🎁</div>
+
+        <div class="box" onclick="box(3)">🎁</div>
+
+    </div>
+
+    <div id="boxResult" class="boxResult"></div>
+
+</section>
+
+
+<!-- STEP 5 -->
+
+<section id="step5" class="hidden">
+
+    <div class="big">
+        🎂🥳🎀
+    </div>
+
+    <h1>
+        HAPPY BIRTHDAY<br>
+        SHAGUN! ❤️
+    </h1>
+
+    <p>
+        Finally suspense khatam! 😂
+        <br><br>
+
+        Hamesha khush reh,
+        mast reh aur sabko pareshan karti reh. 😭😂
+
+        <br><br>
+
+        <b>
+            Have an amazing birthday! 🎉❤️
+        </b>
+    </p>
+
+    <button onclick="party()">
+        One Last Question 👀
+    </button>
+
+</section>
+
+
+<!-- STEP 6 -->
+
+<section id="step6" class="hidden">
+
+    <div class="icon">
+        😏🎂
+    </div>
+
+    <h1>
+        Important Question
+    </h1>
+
+    <p>
+        Birthday wish toh mil gayi...
+        <br><br>
+
+        <b>
+            Ab birthday party degi kya? 😂
+        </b>
+    </p>
+
+    <div class="partyButtons">
+
+        <button class="yes" onclick="yesParty()">
+            YES 😎🎉
+        </button>
+
+        <button
+            class="no"
+            id="noBtn"
+            onclick="escapeNo()">
+            NO 😭
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- FINAL -->
+
+<section id="final" class="hidden">
+
+    <div class="big">
+        🥳🎉🎂🍫
+    </div>
+
+    <h1>
+        PARTY CONFIRMED! 🔥
+    </h1>
+
+    <p>
+        Mujhe pata tha YES bolegi! 😂
+        <br><br>
+
+        <b>
+            Party pending...<br>
+            Excuses NOT accepted 😭😂
+        </b>
+    </p>
+
+    <button onclick="celebrate()">
+        🎉 PARTY MODE
+    </button>
+
+    <div class="made">
+        Made by Anas ❤️
+    </div>
+
+</section>
+
+</div>
+
+
+<script>
+
+function show(id){
+
+    document
+        .querySelectorAll("section")
+        .forEach(x =>
+            x.classList.add("hidden")
+        );
+
+    document
+        .getElementById(id)
+        .classList.remove("hidden");
+}
+
+
+/* WARNING */
+
+function warning(){
+    show("step2");
+}
+
+
+/* SCAN */
+
+function scan(){
+
+    show("step3");
+
+    setTimeout(()=>{
+        document
+            .getElementById("progress")
+            .style.width="100%";
+    },100);
+
+    setTimeout(()=>{
+
+        document
+            .getElementById("scanText")
+            .innerHTML=
+            "Analysis complete... 👀<br><br>" +
+            "<b>Birthday detected! 🎂😂</b>";
+
+    },2600);
+
+    setTimeout(()=>{
+        show("step4");
+    },4000);
+}
+
+
+/* MYSTERY BOX */
+
+function box(number){
+
+    const result =
+        document.getElementById("boxResult");
+
+    if(number === 1){
+
+        result.innerHTML=
+        "🎁 BOX 1<br>" +
+        "<span style='font-size:25px'>" +
+        "Empty 😭" +
+        "</span>";
+
+    }
+
+    else if(number === 2){
+
+        result.innerHTML=
+        "🎁 BOX 2<br>" +
+        "<span style='font-size:25px'>" +
+        "🍫 CADBURY! 🎉" +
+        "</span><br>" +
+        "JACKPOT! ❤️";
+
+    }
+
+    else{
+
+        result.innerHTML=
+        "🎁 BOX 3<br>" +
+        "<span style='font-size:25px'>" +
+        "Empty 😂" +
+        "</span>";
+
+    }
+
+    setTimeout(()=>{
+
+        show("step5");
+
+        celebrate();
+
+    },2500);
+}
+
+
+/* PARTY */
+
+function party(){
+    show("step6");
+}
+
+
+/* NO BUTTON */
+
+function escapeNo(){
+
+    const btn =
+        document.getElementById("noBtn");
+
+    const area =
+        document.querySelector(".partyButtons");
+
+    const maxX =
+        area.clientWidth -
+        btn.offsetWidth;
+
+    const maxY =
+        area.clientHeight -
+        btn.offsetHeight;
+
+    btn.style.left =
+        Math.max(
+            0,
+            Math.random()*maxX
+        ) + "px";
+
+    btn.style.top =
+        Math.max(
+            0,
+            Math.random()*maxY
+        ) + "px";
+}
+
+
+/* YES */
+
+function yesParty(){
+
+    show("final");
+
+    celebrate();
+}
+
+
+/* CONFETTI */
+
+function celebrate(){
+
+    for(let i=0;i<120;i++){
+
+        const c =
+            document.createElement("div");
+
+        c.className =
+            "confetti";
+
+        c.style.left =
+            Math.random()*100 + "vw";
+
+        c.style.background =
+            [
+                "#ff4f81",
+                "#ffd166",
+                "#8e7dff",
+                "#55d6be",
+                "#ffffff"
+            ][
+                Math.floor(Math.random()*5)
+            ];
+
+        c.style.animationDelay =
+            Math.random()*2 + "s";
+
+        document.body.appendChild(c);
+
+        setTimeout(()=>{
+            c.remove();
+        },5000);
+    }
+}
+
+</script>
+
+</body>
+</html>
